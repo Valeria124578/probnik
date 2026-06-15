@@ -1,0 +1,75 @@
+﻿<Window x:Class="probnik.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:probnik"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="680" Width="850">
+    <StackPanel>
+        <StackPanel HorizontalAlignment = "Left" Orientation="Horizontal">
+            <Image Source= "icon.png" Height="80" Margin="10"/>
+            <TextBlock Text = "ООО Читай город" Margin="10" FontSize="40" FontWeight="Black" Foreground="#546F94"/>
+            <TextBlock x:Name="txtUser" FontSize="14" Foreground="#546F94"/>
+        </StackPanel>
+        <ScrollViewer Height = "350" >
+            <ItemsControl x:Name="TovarsList" Width="800">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation = "Horizontal" Background="#ABCFCE" Margin="5" MouseDown="Edit_MouseDown">
+                            <StackPanel Background = "#ABCFCE" >
+                                <Image Source="{Binding Photo}" Width="180" Margin="5"/>
+                                <Button Content = "Удалить" Click="Del_Click" />
+                            </StackPanel>
+                            <StackPanel Width = "420" Margin ="5">
+                                <StackPanel Orientation = "Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text = "{Binding Category}" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text = " | " FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text = "{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                                </StackPanel>
+                                <TextBlock Text = "{Binding Description, StringFormat=Описание товара: {0}}"  TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text = "{Binding Manufacturer, StringFormat=Производитель: {0}}" Margin="0,0,0,8"/>
+                                <TextBlock Text = "{Binding Postavhik, StringFormat=Поставщик: {0}}" Margin="0,0,0,8"/>
+                                <TextBlock Text = "{Binding Price, StringFormat=Цена: {0} руб.}" Margin="0,0,0,8"/>
+                                <TextBlock Text = "{Binding Unit, StringFormat=Единица измерения: {0}}" Margin="0,0,0,8"/>
+                                <TextBlock Text = "{Binding Quantity, StringFormat=Количество на складе: {0}}" />
+                            </StackPanel >
+                            <StackPanel Width="160" Height="200" Margin="5" Background="#ABCFCE">
+                                <TextBlock Text = "Скидка (%)" FontSize="30" TextAlignment="Center" />
+                                <TextBlock Text = "{Binding Discount}" FontSize="90" TextAlignment="Center" FontWeight="Black"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel x:Name= "NoGuest" Margin="0,20,0,0">
+
+            <StackPanel Orientation = "Horizontal" Background="#ABCFCE">
+                <TextBlock Text = "Поиск" Margin="10"/>
+                <TextBox x:Name="txtSearch" Width="200" Margin="10" TextChanged="txtSearch_TextChanged"/>
+            </StackPanel>
+
+            <StackPanel Orientation = "Horizontal" Background="#ABCFCE">
+                <TextBlock Text = "Сортировка по количествеу на складе" Margin="10"/>
+                <Button Content = "По возрастанию" Margin="10" Click="Asc_Click"/>
+                <Button Content = "По убыванию" Margin="10" Click="Desc_Click" />
+            </StackPanel>
+
+
+            <StackPanel Orientation = "Horizontal" Background="#ABCFCE">
+                <TextBlock Text = "Фильтрация по типу товара" Margin="10"/>
+                <ComboBox Name = "ListCat" Margin="10" SelectionChanged="ListCat_SelectionChanged_1"/>
+
+            </StackPanel>
+
+            <StackPanel Margin = "20" Orientation="Horizontal">
+                <Button x:Name="NetManager" Content="Добавить товар" Width="200" Margin="5" Click="AddTovar_Click"/>
+                <Button Content = "Заказы" Width="200" Margin="5" Click="Orders_Click"/>
+            </StackPanel>
+
+        </StackPanel>
+    </StackPanel>
+</Window>
